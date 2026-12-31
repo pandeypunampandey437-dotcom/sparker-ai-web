@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sparker AI — Chat, Image Studio & Live Voice</title>
+    <meta name="description" content="Sparker AI powered by S H U B H P A N D E Y — conversational AI with live web search, Image Studio, file uploads, and clear 1.0x Live Voice." />
+    <meta name="author" content="S H U B H P A N D E Y" />
+    <meta name="theme-color" content="#070913" />
+    <meta property="og:title" content="Sparker AI — Chat, Image Studio & Live Voice" />
+    <meta property="og:description" content="Explore Sparker AI: chat with live search, generate images, and talk in 1.0x Live Voice. Powered by S H U B H P A N D E Y." />
+    <meta property="og:type" content="website" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .gemini-aurora-bg {
+            background-color: #070913;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(66, 133, 244, 0.22), transparent 36%),
+                radial-gradient(circle at 86% 18%, rgba(217, 101, 112, 0.18), transparent 34%),
+                radial-gradient(circle at 52% 88%, rgba(155, 114, 207, 0.20), transparent 42%),
+                repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0px, rgba(255, 255, 255, 0.018) 1px, transparent 1px, transparent 22px);
+        }
+        .gemini-glass {
+            background: rgba(15, 20, 38, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .sparkle-gradient {
+            background: linear-gradient(135deg, #4285f4 0%, #9b72cf 52%, #d96570 100%);
+        }
+        .gemini-text-gradient {
+            background: linear-gradient(90deg, #60a5fa 0%, #c084fc 48%, #f472b6 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .composer-ring {
+            background: linear-gradient(135deg, rgba(96, 165, 250, 0.35), rgba(192, 132, 252, 0.35), rgba(244, 114, 182, 0.35));
+            padding: 1px;
+        }
+        .orb-pulse {
+            animation: orbPulse 2.2s ease-in-out infinite;
+        }
+        @keyframes splashFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-6px) scale(1.03); }
+        }
+        @keyframes splashHalo {
+            0%, 100% { opacity: 0.45; transform: scale(0.96); }
+            50% { opacity: 0.9; transform: scale(1.12); }
+        }
+        .splash-logo-float {
+            animation: splashFloat 2.4s ease-in-out infinite;
+        }
+        .splash-halo {
+            animation: splashHalo 2.2s ease-in-out infinite;
+        }
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.55); }
+            50% { transform: scale(1.08); box-shadow: 0 0 40px 14px rgba(99, 102, 241, 0.35); }
+        }
+        .voice-bar {
+            width: 6px;
+            height: 8px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #60a5fa, #c084fc, #f472b6);
+            animation: voiceWave 0.9s ease-in-out infinite alternate;
+            animation-play-state: paused;
+        }
+        @keyframes voiceWave {
+            0% { height: 8px; }
+            100% { height: 38px; }
+        }
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+        pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.85rem; }
+    </style>
+</head>
+<body class="gemini-aurora-bg text-slate-100 h-screen overflow-hidden flex flex-col">
+    <!-- Startup Splash Screen -->
+    <div id="splashScreen" class="fixed inset-0 z-50 gemini-aurora-bg flex flex-col items-center justify-center p-6 text-center transition-all duration-700 ease-out">
+        <div class="relative flex items-center justify-center mb-6">
+            <div class="absolute w-36 h-36 rounded-full sparkle-gradient blur-2xl splash-halo"></div>
+            <div class="relative w-28 h-28 rounded-[2rem] sparkle-gradient p-[2px] shadow-2xl shadow-purple-500/35 splash-logo-float">
+                <div class="w-full h-full rounded-[1.85rem] bg-slate-950/90 flex items-center justify-center">
+                    <svg class="w-16 h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Sparker AI Logo">
+                        <defs>
+                            <linearGradient id="sparkerLogoGrad" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#60A5FA" />
+                                <stop offset="52%" stop-color="#C084FC" />
+                                <stop offset="100%" stop-color="#F472B6" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M32 6C34.8 20.5 43.5 29.2 58 32C43.5 34.8 34.8 43.5 32 58C29.2 43.5 20.5 34.8 6 32C20.5 29.2 29.2 20.5 32 6Z" fill="url(#sparkerLogoGrad)" />
+                        <circle cx="50" cy="14" r="3.2" fill="#93C5FD" />
+                        <circle cx="15" cy="49" r="2.4" fill="#F9A8D4" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-bold tracking-tight gemini-text-gradient mb-2">Sparker AI</h2>
+        <p class="text-xs sm:text-sm text-slate-300/90 mb-5">Chat • Image Studio • Live Voice (1.0x) • Powered by S H U B H P A N D E Y</p>
+        <div class="w-48 h-1.5 rounded-full bg-white/10 overflow-hidden mb-5">
+            <div id="splashProgress" class="h-full w-1/4 sparkle-gradient rounded-full transition-all duration-700"></div>
+        </div>
+        <button onclick="dismissSplashScreen(true)" class="px-5 py-2 rounded-full text-xs font-medium bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 transition">
+            Enter Sparker AI →
+        </button>
+    </div>
+
+    <!-- Top Header -->
+    <header class="h-16 border-b border-white/10 gemini-glass flex items-center justify-between px-4 shrink-0">
+        <div class="flex items-center gap-3">
+            <button onclick="toggleSidebar()" class="p-2 rounded-xl hover:bg-white/10 md:hidden" aria-label="Toggle sidebar">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+            <div class="w-9 h-9 rounded-2xl sparkle-gradient flex items-center justify-center shadow-lg shadow-blue-500/25 ring-1 ring-white/25">
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+            </div>
+            <div>
+                <div class="flex items-center gap-2">
+                    <h1 class="font-semibold text-base tracking-tight gemini-text-gradient">Sparker AI</h1>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/15 text-sky-200 border border-sky-400/30">Sparker AI • 1.0x</span>
+                </div>
+                <p class="text-xs text-slate-400 hidden sm:block">Sparker AI powered by S H U B H P A N D E Y • Chat, Image Studio & Live Voice</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="openLiveVoiceModal()" class="px-3.5 py-2 rounded-xl sparkle-gradient text-white text-xs sm:text-sm font-medium flex items-center gap-2 hover:opacity-95 transition shadow-md shadow-purple-500/20">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                <span>Live Voice</span>
+            </button>
+            <button onclick="openSettingsModal()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="Settings">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex overflow-hidden relative">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="w-72 gemini-glass border-r border-white/10 flex flex-col shrink-0 absolute md:static inset-y-0 left-0 z-30 transform -translate-x-full md:translate-x-0 transition-transform duration-200">
+            <div class="p-3 space-y-2.5 border-b border-white/10">
+                <button onclick="createNewChat()" class="w-full py-2.5 px-3.5 rounded-full sparkle-gradient text-white text-sm font-medium flex items-center justify-center gap-2 shadow-md shadow-purple-500/20 hover:opacity-95 transition">
+                    <span>+ New Chat</span>
+                </button>
+                <input id="historySearch" oninput="renderHistory()" type="text" placeholder="Search conversations..." class="w-full px-3.5 py-2 rounded-full bg-slate-950/70 border border-white/10 text-xs text-slate-200 placeholder-slate-400 focus:outline-none focus:border-sky-400" />
+            </div>
+            <div id="historyList" class="flex-1 overflow-y-auto p-2.5 space-y-1.5 custom-scroll"></div>
+            <div class="p-3 border-t border-white/10 space-y-2 text-xs text-slate-400">
+                <div class="flex items-center justify-between">
+                    <button onclick="exportCurrentChat()" class="hover:text-slate-200 transition">Export .md</button>
+                    <button onclick="clearAllChats()" class="hover:text-rose-400 transition">Clear All</button>
+                </div>
+                <div class="text-[11px] text-slate-500 flex items-center justify-between">
+                    <span>Powered by</span>
+                    <span class="text-slate-300 font-medium">S H U B H P A N D E Y</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Chat Area -->
+        <main class="flex-1 flex flex-col min-w-0 bg-transparent">
+            <!-- Mode & Feature Chips -->
+            <div class="px-4 py-2.5 border-b border-white/10 flex flex-wrap items-center gap-2 gemini-glass">
+                <button id="imageModeChip" onclick="toggleImageMode()" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900/80 border border-white/10 hover:border-pink-400/60 transition flex items-center gap-1.5">
+                    <span>🎨</span><span>Image Studio: Off</span>
+                </button>
+                <button id="webSearchChip" onclick="toggleWebSearch()" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-sky-500/15 border border-sky-400/40 text-sky-200 transition flex items-center gap-1.5">
+                    <span>🌐</span><span>Web Search: On</span>
+                </button>
+                <button id="ttsChip" onclick="toggleTTS()" class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-slate-900/80 border border-white/10 hover:border-purple-400/60 transition flex items-center gap-1.5">
+                    <span>🔊</span><span>Speak Replies: Off</span>
+                </button>
+                <select id="personaSelect" onchange="changePersona(this.value)" class="ml-auto px-3.5 py-1.5 rounded-full text-xs bg-slate-900/80 border border-white/10 text-slate-200 focus:outline-none">
+                    <option value="general">General Assistant</option>
+                    <option value="coding">Coding Helper</option>
+                    <option value="tutor">Study Tutor</option>
+                    <option value="creative">Creative Writer</option>
+                </select>
+            </div>
+
+            <!-- Image Studio Options -->
+            <div id="imageStudioBar" class="hidden px-4 py-2.5 bg-purple-950/25 border-b border-purple-500/20 flex flex-wrap items-center gap-3 text-xs">
+                <span class="text-purple-300 font-medium">Style:</span>
+                <select id="imageStyle" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">
+                    <option value="realistic">Realistic</option>
+                    <option value="anime">Anime</option>
+                    <option value="3d render">3D Render</option>
+                    <option value="digital art">Digital Art</option>
+                    <option value="minimalist">Minimalist</option>
+                </select>
+                <span class="text-purple-300 font-medium">Ratio:</span>
+                <select id="imageRatio" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-slate-100">
+                    <option value="1:1">1:1</option>
+                    <option value="16:9">16:9</option>
+                    <option value="9:16">9:16</option>
+                </select>
+            </div>
+
+            <!-- Messages Scroll Container -->
+            <div id="chatMessages" class="flex-1 overflow-y-auto px-4 py-6 space-y-5 custom-scroll">
+                <div id="welcomeScreen" class="max-w-2xl mx-auto text-center py-10 space-y-6">
+                    <div class="w-16 h-16 mx-auto rounded-3xl sparkle-gradient flex items-center justify-center shadow-xl shadow-purple-500/25 ring-1 ring-white/25">
+                        <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4L12 2z"/></svg>
+                    </div>
+                    <div class="space-y-2">
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight gemini-text-gradient">Hello, I am Sparker AI powered by S H U B H<br>P A N D E Y</h2>
+                        <p class="text-sm sm:text-base text-slate-300/90">Powered by <strong class="text-white">Sparker AI</strong> — ask anything with live search, create images, upload files, or talk in clear 1.0x Live Voice.</p>
+                        <p class="text-xs text-purple-200/85">Powered by <span class="font-semibold text-white inline-block align-top leading-tight text-left">S H U B H<br>P A N D E Y</span></p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+                        <button onclick="useStarterPrompt('Explain quantum computing simply with a real-world analogy.')" class="p-4 rounded-3xl gemini-glass border border-white/10 hover:border-sky-400/60 hover:-translate-y-0.5 transition text-sm shadow-lg shadow-black/15">
+                            <div class="font-medium text-white mb-0.5">💡 Quantum Computing</div>
+                            <div class="text-xs text-slate-400">Simple explanation with a real-world analogy</div>
+                        </button>
+                        <button onclick="triggerStarterImage('A glowing futuristic library floating in space, cinematic lighting')" class="p-4 rounded-3xl gemini-glass border border-white/10 hover:border-pink-400/60 hover:-translate-y-0.5 transition text-sm shadow-lg shadow-black/15">
+                            <div class="font-medium text-white mb-0.5">🎨 Image Studio</div>
+                            <div class="text-xs text-slate-400">Generate a futuristic space library</div>
+                        </button>
+                        <button onclick="useStarterPrompt('What are the latest trends in AI agents and web apps?')" class="p-4 rounded-3xl gemini-glass border border-white/10 hover:border-purple-400/60 hover:-translate-y-0.5 transition text-sm shadow-lg shadow-black/15">
+                            <div class="font-medium text-white mb-0.5">🌐 Live Web Search</div>
+                            <div class="text-xs text-slate-400">Check the latest AI agents and web trends</div>
+                        </button>
+                        <button onclick="openLiveVoiceModal()" class="p-4 rounded-3xl gemini-glass border border-white/10 hover:border-sky-400/60 hover:-translate-y-0.5 transition text-sm shadow-lg shadow-black/15">
+                            <div class="font-medium text-white mb-0.5">🎙️ Live Voice (1.0x)</div>
+                            <div class="text-xs text-slate-400">Start a hands-free voice conversation</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attachment Preview -->
+            <div id="attachmentPreview" class="hidden px-4 pb-2 flex items-center gap-2"></div>
+
+            <!-- Composer -->
+            <form onsubmit="handleSubmit(event)" class="p-3 sm:p-4 border-t border-white/10 gemini-glass">
+                <div class="max-w-4xl mx-auto composer-ring rounded-3xl shadow-xl shadow-black/30">
+                    <div class="flex items-end gap-2 bg-slate-950/90 rounded-3xl p-2">
+                        <label class="p-2.5 rounded-xl hover:bg-slate-800 cursor-pointer text-slate-300 transition shrink-0" title="Attach image or text file">
+                            <input id="fileInput" type="file" accept="image/*,.txt,.md,.js,.py,.html,.css,.json,.csv" class="hidden" onchange="handleFileSelect(event)" />
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"/></svg>
+                        </label>
+                        <textarea id="promptInput" rows="1" oninput="autoResize(this)" onkeydown="handleKeyDown(event)" placeholder="Ask Sparker AI anything..." class="flex-1 bg-transparent resize-none max-h-40 py-2.5 px-1 text-sm text-slate-100 placeholder-slate-500 focus:outline-none custom-scroll"></textarea>
+                        <button type="button" onclick="openLiveVoiceModal()" class="p-2.5 rounded-xl hover:bg-slate-800 text-purple-300 transition shrink-0" title="Voice input">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                        </button>
+                        <button id="sendBtn" type="submit" class="px-4 py-2.5 rounded-2xl sparkle-gradient text-white text-sm font-medium hover:opacity-95 transition shrink-0">
+                            Send
+                        </button>
+                    </div>
+                </div>
+                <footer class="max-w-4xl mx-auto mt-2 px-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                    <span>Sparker AI • Powered by <strong class="text-slate-200 font-medium">S H U B H P A N D E Y</strong></span>
+                    <span class="flex items-center gap-3">
+                        <button type="button" onclick="copyAllSourceCode()" class="hover:text-sky-300 transition">Copy All Code</button>
+                        <button type="button" onclick="openSettingsModal()" class="hover:text-sky-300 transition">Publish Guide</button>
+                        <button type="button" onclick="copyShareLink()" class="hover:text-sky-300 transition">Copy Link</button>
+                    </span>
+                </footer>
+            </form>
+        </main>
+    </div>
+
+    <!-- Live Voice Modal -->
+    <div id="liveVoiceModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+        <div class="max-w-md w-full space-y-8">
+            <div class="space-y-1">
+                <p class="text-xs uppercase tracking-widest text-purple-300">Sparker AI Live Voice</p>
+                <p id="liveVoiceStatus" class="text-lg font-medium text-white">Listening...</p>
+            </div>
+
+            <div class="flex flex-col items-center justify-center gap-6">
+                <div class="w-36 h-36 rounded-full sparkle-gradient orb-pulse flex items-center justify-center">
+                    <svg class="w-14 h-14 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                </div>
+                <div id="liveWaveBars" class="flex items-center justify-center gap-1.5 h-11">
+                    <span class="voice-bar" style="animation-delay: 0s"></span>
+                    <span class="voice-bar" style="animation-delay: 0.12s"></span>
+                    <span class="voice-bar" style="animation-delay: 0.24s"></span>
+                    <span class="voice-bar" style="animation-delay: 0.36s"></span>
+                    <span class="voice-bar" style="animation-delay: 0.18s"></span>
+                    <span class="voice-bar" style="animation-delay: 0.06s"></span>
+                </div>
+            </div>
+
+            <p id="liveVoiceTranscript" class="min-h-[3.5rem] text-sm text-slate-300 bg-slate-900/80 border border-slate-800 rounded-2xl p-4"></p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="liveMuteBtn" onclick="toggleLiveMute()" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/20 text-sm font-medium flex items-center gap-2 transition">
+                    <span id="liveMuteLabel">Mute</span>
+                </button>
+                <button id="liveReplayBtn" onclick="replayLastLiveVoiceReply()" class="px-5 py-3 rounded-full bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/30 text-sm font-medium transition">
+                    Replay
+                </button>
+                <button onclick="closeLiveVoiceModal()" class="px-6 py-3 rounded-full bg-rose-500 hover:bg-rose-600 text-sm font-semibold transition">
+                    End Session
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-base">Sparker AI Settings</h3>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-white">✕</button>
+            </div>
+            <div class="space-y-3 text-sm">
+                <label class="block space-y-1">
+                    <span class="text-slate-300">Voice Language</span>
+                    <select id="voiceLangSelect" onchange="voiceLang = this.value" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-100">
+                        <option value="en-US">English (US)</option>
+                        <option value="en-IN">English (India)</option>
+                        <option value="hi-IN">Hindi (India)</option>
+                        <option value="es-US">Spanish</option>
+                    </select>
+                </label>
+                <label class="block space-y-1">
+                    <span class="text-slate-300">Voice Speed: <span id="voiceSpeedLabel">1.0x</span></span>
+                    <input id="voiceSpeedRange" type="range" min="0.8" max="1.2" step="0.1" value="1.0" oninput="voiceSpeed = parseFloat(this.value); document.getElementById('voiceSpeedLabel').textContent = voiceSpeed.toFixed(1) + 'x'" class="w-full" />
+                </label>
+                <div class="pt-2 border-t border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+                    <span>Powered by</span>
+                    <span class="text-slate-200 font-medium">S H U B H P A N D E Y</span>
+                </div>
+                <div class="pt-1 flex justify-between items-center text-xs">
+                    <span class="text-slate-400">Intro Logo</span>
+                    <button onclick="closeSettingsModal(); replaySplashScreen();" class="text-sky-300 hover:underline">Replay Splash</button>
+                </div>
+                <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-400 space-y-1">
+                    <div class="font-medium text-slate-200">Publish Publicly</div>
+                    <p>Save this file as <code class="text-purple-200">index.html</code> and host it on GitHub Pages, Netlify, or Vercel. Note: Live Voice & mic access require HTTPS.</p>
+                </div>
+                <div class="pt-2">
+                    <button type="button" onclick="copyAllSourceCode()" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-sky-200 transition">
+                        📋 Copy All Code to Clipboard
+                    </button>
+                </div>
+            </div>
+            <div class="flex justify-end">
+                <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl sparkle-gradient text-white text-sm font-medium">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 text-xs text-slate-100 shadow-xl"></div>
+
+    <script>
+        // Optional Gemini API key (leave blank for local/demo mode or wire through a backend proxy)
+        const apiKey = "";
+
+        let conversations = (() => {
+            try {
+                const raw = localStorage.getItem('sparker_ai_chats_v1');
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        })();
+        let currentChatId = conversations[0]?.id || null;
+        let isGenerating = false;
+        let imageModeEnabled = false;
+        let webSearchEnabled = true;
+        let ttsEnabled = false;
+        let currentPersona = 'general';
+        let pendingAttachment = null;
+        let voiceLang = 'en-US';
+        let voiceSpeed = 1.0;
+        let cachedVoices = [];
+        let lastSpokenReply = '';
+        let recognition = null;
+        let isRecognizing = false;
+        let isLiveVoiceOpen = false;
+        let isLiveMuted = false;
+        let isSpeakingVoice = false;
+        let liveVoiceBusy = false;
+        let liveVoiceAbortController = null;
+
+        const PERSONAS = {
+            general: { label: 'General Assistant', prompt: 'You are Sparker AI, a helpful, clear, accurate AI assistant powered by S H U B H P A N D E Y.' },
+            coding: { label: 'Coding Helper', prompt: 'You are Sparker AI in Coding Helper mode, powered by S H U B H P A N D E Y. Write clean, well-commented code and explain concisely.' },
+            tutor: { label: 'Study Tutor', prompt: 'You are Sparker AI in Study Tutor mode, powered by S H U B H P A N D E Y. Break concepts down step by step with examples.' },
+            creative: { label: 'Creative Writer', prompt: 'You are Sparker AI in Creative Writer mode, powered by S H U B H P A N D E Y. Be vivid, imaginative, and engaging.' }
+        };
+
+        const CREATOR_REPLY = 'Sparker AI is powered by S H U B H P A N D E Y.';
+
+        function isCreatorQuestion(text) {
+            const q = String(text || '').toLowerCase().trim();
+            return /\b(who made you|who created you|who built you|who developed you|your creator|your maker|who is your owner|kisne banaya|tumhe kisne banaya)\b/.test(q);
+        }
+
+        function saveConversations() {
+            try {
+                localStorage.setItem('sparker_ai_chats_v1', JSON.stringify(conversations));
+            } catch (e) {}
+        }
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatMarkdown(text) {
+            let safe = escapeHtml(text);
+            safe = safe.replace(/```([\s\S]*?)```/g, (_, code) => {
+                return `<pre class="mt-2 mb-2 p-3 rounded-xl bg-slate-950 border border-slate-800 overflow-x-auto"><code>${code.trim()}</code></pre>`;
+            });
+            safe = safe.replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-slate-800 text-purple-200 text-xs">$1</code>');
+            safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            safe = safe.replace(/\n/g, '<br>');
+            return safe;
+        }
+
+        function autoResize(el) {
+            el.style.height = 'auto';
+            el.style.height = Math.min(el.scrollHeight, 160) + 'px';
+        }
+
+        function handleKeyDown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                handleSubmit(e);
+            }
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar')?.classList.toggle('-translate-x-full');
+        }
+
+        function createNewChat() {
+            const chat = {
+                id: 'chat_' + Date.now(),
+                title: 'New Conversation',
+                messages: []
+            };
+            conversations.unshift(chat);
+            currentChatId = chat.id;
+            saveConversations();
+            renderHistory();
+            renderMessages();
+        }
+
+        function getCurrentChat() {
+            let chat = conversations.find(c => c.id === currentChatId);
+            if (!chat) {
+                if (conversations.length > 0) {
+                    chat = conversations[0];
+                    currentChatId = chat.id;
+                } else {
+                    createNewChat();
+                    chat = conversations[0];
+                }
+            }
+            return chat;
+        }
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            const q = (document.getElementById('historySearch')?.value || '').toLowerCase();
+            if (!list) return;
+            const filtered = conversations.filter(c => (c.title || '').toLowerCase().includes(q));
+            list.innerHTML = filtered.map(c => {
+                const active = c.id === currentChatId ? 'bg-slate-800 text-white' : 'text-slate-300 hover:bg-slate-800/60';
+                return `<button onclick="selectChat('${c.id}')" class="w-full text-left px-3 py-2.5 rounded-xl text-xs truncate transition ${active}">${escapeHtml(c.title || 'New Conversation')}</button>`;
+            }).join('');
+        }
+
+        function selectChat(id) {
+            currentChatId = id;
+            renderHistory();
+            renderMessages();
+            if (window.innerWidth < 768) toggleSidebar();
+        }
+
+        function renderMessages() {
+            const container = document.getElementById('chatMessages');
+            const welcome = document.getElementById('welcomeScreen');
+            const chat = getCurrentChat();
+            if (!container) return;
+
+            if (!chat.messages || chat.messages.length === 0) {
+                container.innerHTML = '';
+                if (welcome) container.appendChild(welcome);
+                welcome?.classList.remove('hidden');
+                return;
+            }
+
+            container.innerHTML = chat.messages.map((m, idx) => {
+                const isUser = m.role === 'user';
+                const sourcesHtml = Array.isArray(m.sources) && m.sources.length
+                    ? `<div class="mt-2 pt-2 border-t border-slate-800/80 flex flex-wrap gap-1.5">${m.sources.slice(0, 4).map(s => `<a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-purple-300 hover:underline truncate max-w-[200px]">${escapeHtml(s.title || s.uri)}</a>`).join('')}</div>`
+                    : '';
+                const imgHtml = m.imageUrl
+                    ? `<div class="mt-2 space-y-2"><img src="${m.imageUrl}" alt="Generated image" class="rounded-xl max-w-full sm:max-w-md border border-slate-800" /><a href="${m.imageUrl}" download="sparker-ai.png" class="inline-block text-xs text-purple-300 hover:underline">Download image</a></div>`
+                    : '';
+                const actionButtons = !isUser
+                    ? `<div class="mt-1.5 flex items-center gap-3">
+                        <button onclick="speakTextByIndex(${idx})" class="text-[11px] text-slate-400 hover:text-purple-300">🔊 Listen</button>
+                        <button onclick="copyMessageByIndex(${idx})" class="text-[11px] text-slate-400 hover:text-sky-300">📋 Copy</button>
+                       </div>`
+                    : '';
+
+                return `
+                    <div class="flex ${isUser ? 'justify-end' : 'justify-start items-start gap-2.5'}">
+                        ${!isUser ? '<div class="w-7 h-7 rounded-xl sparkle-gradient flex items-center justify-center text-[11px] font-bold text-white shrink-0 mt-0.5 shadow-md shadow-purple-500/20">✦</div>' : ''}
+                        <div class="max-w-[85%] sm:max-w-2xl rounded-2xl px-4 py-3 text-sm ${isUser ? 'sparkle-gradient text-white shadow-md shadow-blue-500/15' : 'gemini-glass border border-white/10 text-slate-100'}">
+                            ${isUser ? escapeHtml(m.text) : formatMarkdown(m.text)}
+                            ${imgHtml}
+                            ${sourcesHtml}
+                            ${actionButtons}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        window.appendMessageToChat = function(role, text, extra = {}) {
+            const chat = getCurrentChat();
+            if (role === 'user' && chat.messages.length === 0) {
+                chat.title = String(text || 'New Conversation').slice(0, 36);
+            }
+            chat.messages.push({ role, text, ...extra });
+            saveConversations();
+            renderHistory();
+            renderMessages();
+        };
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) return;
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            const clean = String(text || '').replace(/```[\s\S]*?```/g, ' code ').replace(/[#*_`]/g, '');
+            const u = new SpeechSynthesisUtterance(clean.slice(0, 700));
+            const picked = pickClearVoice(voiceLang || 'en-US');
+            if (picked) u.voice = picked;
+            u.lang = picked?.lang || voiceLang || 'en-US';
+            u.rate = voiceSpeed || 1.0;
+            u.pitch = 1.08;
+            window.speechSynthesis.speak(u);
+        }
+
+        function speakTextByIndex(idx) {
+            const chat = getCurrentChat();
+            const msg = chat.messages?.[idx];
+            if (msg?.text) speakText(msg.text);
+        }
+
+        function copyMessageByIndex(idx) {
+            const chat = getCurrentChat();
+            const text = chat.messages?.[idx]?.text || '';
+            if (!text) return;
+            try {
+                if (navigator.clipboard?.writeText) {
+                    navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showToast('Copied reply');
+            } catch (e) {
+                showToast('Could not copy');
+            }
+        }
+
+        function toggleImageMode() {
+            imageModeEnabled = !imageModeEnabled;
+            const chip = document.getElementById('imageModeChip');
+            const bar = document.getElementById('imageStudioBar');
+            if (chip) chip.innerHTML = `<span>🎨</span><span>Image Studio: ${imageModeEnabled ? 'On' : 'Off'}</span>`;
+            bar?.classList.toggle('hidden', !imageModeEnabled);
+        }
+
+        function toggleWebSearch() {
+            webSearchEnabled = !webSearchEnabled;
+            const chip = document.getElementById('webSearchChip');
+            if (chip) chip.innerHTML = `<span>🌐</span><span>Web Search: ${webSearchEnabled ? 'On' : 'Off'}</span>`;
+            showToast(webSearchEnabled ? 'Live Web Search enabled' : 'Live Web Search paused');
+        }
+
+        function toggleTTS() {
+            ttsEnabled = !ttsEnabled;
+            const chip = document.getElementById('ttsChip');
+            if (chip) chip.innerHTML = `<span>🔊</span><span>Speak Replies: ${ttsEnabled ? 'On' : 'Off'}</span>`;
+            if (!ttsEnabled && 'speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            showToast(ttsEnabled ? 'Auto-speak replies enabled' : 'Auto-speak replies off');
+        }
+
+        function changePersona(val) {
+            currentPersona = val;
+            showToast(`Mode: ${PERSONAS[val]?.label || val}`);
+        }
+
+        function useStarterPrompt(prompt) {
+            const input = document.getElementById('promptInput');
+            if (!input) return;
+            input.value = prompt;
+            autoResize(input);
+            handleSubmit(new Event('submit'));
+        }
+
+        function triggerStarterImage(prompt) {
+            if (!imageModeEnabled) toggleImageMode();
+            useStarterPrompt(prompt);
+        }
+
+        function handleFileSelect(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            if (file.type.startsWith('image/')) {
+                reader.onload = () => {
+                    const base64 = String(reader.result).split(',')[1] || '';
+                    pendingAttachment = { kind: 'image', name: file.name, mimeType: file.type, data: base64, previewUrl: reader.result };
+                    renderAttachmentPreview();
+                };
+                reader.readAsDataURL(file);
+            } else {
+                reader.onload = () => {
+                    pendingAttachment = { kind: 'text', name: file.name, content: String(reader.result || '').slice(0, 6000) };
+                    renderAttachmentPreview();
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function renderAttachmentPreview() {
+            const box = document.getElementById('attachmentPreview');
+            if (!box) return;
+            if (!pendingAttachment) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
+            box.classList.remove('hidden');
+            box.innerHTML = `<div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs flex items-center gap-2"><span>📎 ${escapeHtml(pendingAttachment.name)}</span><button onclick="pendingAttachment=null;renderAttachmentPreview()" class="text-rose-400">✕</button></div>`;
+        }
+
+        async function generateImageWithGemini(prompt) {
+            if (!apiKey) throw new Error('Add a Gemini API key in index.html to generate images');
+            const style = document.getElementById('imageStyle')?.value || 'realistic';
+            const aspectRatio = document.getElementById('imageRatio')?.value || '1:1';
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent?key=${encodeURIComponent(apiKey)}`;
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{ role: 'user', parts: [{ text: `${prompt}, ${style} style` }] }],
+                    generationConfig: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio } }
+                })
+            });
+            if (!res.ok) throw new Error(`Image API ${res.status}`);
+            const data = await res.json();
+            const part = data?.candidates?.[0]?.content?.parts?.find(p => p.inlineData);
+            if (!part?.inlineData?.data) throw new Error('No image returned');
+            return `data:${part.inlineData.mimeType || 'image/png'};base64,${part.inlineData.data}`;
+        }
+
+        async function generateTextWithGemini(promptText, attachment) {
+            if (isCreatorQuestion(promptText) && attachment?.kind !== 'image') {
+                return { text: CREATOR_REPLY, sources: [] };
+            }
+            if (!apiKey) {
+                return {
+                    text: 'Sparker AI is online in preview mode. Add your Gemini API key (or connect a backend proxy) in `index.html` to enable live AI replies.',
+                    sources: []
+                };
+            }
+            const chat = getCurrentChat();
+            const historyContents = (chat.messages || []).slice(-8).map(m => ({
+                role: m.role === 'user' ? 'user' : 'model',
+                parts: [{ text: m.text || '' }]
+            }));
+
+            const parts = [{ text: promptText }];
+            if (attachment?.kind === 'image' && attachment.data) {
+                parts.push({ inlineData: { mimeType: attachment.mimeType, data: attachment.data } });
+            } else if (attachment?.kind === 'text' && attachment.content) {
+                parts[0].text += `\n\nAttached file (${attachment.name}):\n${attachment.content}`;
+            }
+
+            const contents = [...historyContents, { role: 'user', parts }];
+            const systemInstruction = { parts: [{ text: PERSONAS[currentPersona]?.prompt || PERSONAS.general.prompt }] };
+
+            const callApi = async (useSearch) => {
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const payload = { contents, systemInstruction };
+                if (useSearch && webSearchEnabled && attachment?.kind !== 'image') {
+                    payload.tools = [{ google_search: {} }];
+                }
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error(`Chat API ${res.status}`);
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+                if (!text) throw new Error('Empty response');
+                const attributions = data?.candidates?.[0]?.groundingMetadata?.groundingAttributions || [];
+                const sources = attributions.map(a => ({ uri: a.web?.uri, title: a.web?.title })).filter(s => s.uri);
+                return { text, sources };
+            };
+
+            try {
+                return await callApi(true);
+            } catch (e) {
+                return await callApi(false);
+            }
+        }
+
+        async function handleSubmit(e, overrideText = null) {
+            if (e?.preventDefault) e.preventDefault();
+            if (isGenerating) return;
+
+            const input = document.getElementById('promptInput');
+            const text = (overrideText ?? input?.value ?? '').trim();
+            const attachment = pendingAttachment;
+            if (!text && !attachment) return;
+
+            if (!overrideText && input) {
+                input.value = '';
+                input.style.height = 'auto';
+            }
+            pendingAttachment = null;
+            renderAttachmentPreview();
+
+            window.appendMessageToChat('user', text || `Uploaded ${attachment.name}`);
+            isGenerating = true;
+            const sendBtn = document.getElementById('sendBtn');
+            if (sendBtn) sendBtn.textContent = '...';
+
+            try {
+                if (imageModeEnabled) {
+                    const imageUrl = await generateImageWithGemini(text);
+                    window.appendMessageToChat('model', `Generated image for: "${text}"`, { imageUrl });
+                } else {
+                    const result = await generateTextWithGemini(text, attachment);
+                    window.appendMessageToChat('model', result.text, { sources: result.sources });
+                    if (ttsEnabled) speakText(result.text);
+                }
+            } catch (err) {
+                window.appendMessageToChat('model', `Could not complete request (${err?.message || 'network error'}). Please try again.`);
+            } finally {
+                isGenerating = false;
+                if (sendBtn) sendBtn.textContent = 'Send';
+            }
+        }
+
+        function exportCurrentChat() {
+            const chat = getCurrentChat();
+            const md = (chat.messages || []).map(m => `### ${m.role === 'user' ? 'You' : 'Sparker AI'}\n\n${m.text}\n`).join('\n');
+            const blob = new Blob([md], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${(chat.title || 'sparker-ai').replace(/\s+/g, '-').toLowerCase()}.md`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Exported conversation');
+        }
+
+        function clearAllChats() {
+            conversations = [];
+            currentChatId = null;
+            saveConversations();
+            createNewChat();
+            showToast('Cleared all chats');
+        }
+
+        function openSettingsModal() {
+            document.getElementById('settingsModal')?.classList.remove('hidden');
+        }
+        function closeSettingsModal() {
+            document.getElementById('settingsModal')?.classList.add('hidden');
+        }
+
+        function refreshVoices() {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                cachedVoices = window.speechSynthesis.getVoices() || [];
+            } catch (e) {
+                cachedVoices = [];
+            }
+        }
+
+        function pickClearVoice(lang) {
+            refreshVoices();
+            if (!cachedVoices.length) return null;
+            const prefix = String(lang || 'en-US').split('-')[0].toLowerCase();
+            const langMatches = cachedVoices.filter(v => (v.lang || '').toLowerCase().startsWith(prefix));
+            const pool = langMatches.length ? langMatches : cachedVoices;
+            const preferredNames = [
+                'google', 'natural', 'neural', 'aria', 'samantha', 'zira', 'heera',
+                'priya', 'neerja', 'ava', 'jenny', 'female', 'online'
+            ];
+            const scored = pool.map(v => {
+                const name = (v.name || '').toLowerCase();
+                let score = 0;
+                for (const key of preferredNames) {
+                    if (name.includes(key)) score += 4;
+                }
+                if ((v.lang || '').toLowerCase() === String(lang || '').toLowerCase()) score += 3;
+                if (name.includes('deep') || name.includes('daniel') || name.includes('rishi')) score -= 3;
+                return { v, score };
+            }).sort((a, b) => b.score - a.score);
+            return scored[0]?.v || pool[0] || null;
+        }
+
+        function stripMarkdownForSpeech(text) {
+            return String(text || '')
+                .replace(/```[\s\S]*?```/g, ' code block ')
+                .replace(/`([^`]+)`/g, '$1')
+                .replace(/\[([^\]]+)\]\([^\)]+\)/g, '$1')
+                .replace(/[#>*_~-]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function setLiveWaveActive(active) {
+            document.querySelectorAll('#liveWaveBars .voice-bar').forEach(bar => {
+                bar.style.animationPlayState = active ? 'running' : 'paused';
+                if (!active) bar.style.height = '8px';
+            });
+        }
+
+        function speakLiveVoiceReply(text, onDone) {
+            const clean = stripMarkdownForSpeech(text);
+            if (!clean) {
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+            lastSpokenReply = clean;
+            if (!('speechSynthesis' in window)) {
+                if (typeof onDone === 'function') onDone();
+                return;
+            }
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            isSpeakingVoice = true;
+            setLiveWaveActive(true);
+            const statusEl = document.getElementById('liveVoiceStatus');
+            if (statusEl && isLiveVoiceOpen) statusEl.textContent = `Speaking (${(voiceSpeed || 1.0).toFixed(1)}x)...`;
+
+            const utterance = new SpeechSynthesisUtterance(clean.slice(0, 900));
+            const picked = pickClearVoice(voiceLang || 'en-US');
+            if (picked) utterance.voice = picked;
+            utterance.lang = picked?.lang || voiceLang || 'en-US';
+            utterance.rate = voiceSpeed || 1.0;
+            utterance.pitch = 1.08;
+
+            let finished = false;
+            const finish = () => {
+                if (finished) return;
+                finished = true;
+                isSpeakingVoice = false;
+                setLiveWaveActive(false);
+                if (typeof onDone === 'function') onDone();
+            };
+            utterance.onend = finish;
+            utterance.onerror = finish;
+
+            try {
+                window.speechSynthesis.speak(utterance);
+                setTimeout(finish, Math.min(35000, Math.max(5000, clean.length * 95)));
+            } catch (e) {
+                finish();
+            }
+        }
+
+        function replayLastLiveVoiceReply() {
+            if (!lastSpokenReply) return showToast('No voice reply to replay yet');
+            if (recognition && isRecognizing) {
+                try { recognition.stop(); } catch (e) {}
+            }
+            speakLiveVoiceReply(lastSpokenReply, () => {
+                if (isLiveVoiceOpen && !isLiveMuted && recognition && !isRecognizing) {
+                    try { recognition.start(); } catch (e) {}
+                }
+            });
+        }
+
+        async function fetchSparkerVoiceAnswer(promptText) {
+            if (!apiKey) {
+                return 'Sparker AI is in preview mode. Add a Gemini API key in index.html for live voice answers.';
+            }
+            const systemInstruction = `${PERSONAS[currentPersona]?.prompt || PERSONAS.general.prompt} Keep voice responses concise, clear, and conversational.`;
+            const contents = [{ role: 'user', parts: [{ text: promptText }] }];
+            const makeRequest = async (useSearch) => {
+                liveVoiceAbortController = new AbortController();
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+                const payload = { contents, systemInstruction: { parts: [{ text: systemInstruction }] } };
+                if (useSearch && webSearchEnabled) payload.tools = [{ google_search: {} }];
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: liveVoiceAbortController.signal
+                });
+                if (!res.ok) throw new Error(`API ${res.status}`);
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+                if (!text) throw new Error('Empty response');
+                return text;
+            };
+            try {
+                return await makeRequest(true);
+            } catch (err) {
+                if (err?.name === 'AbortError') throw err;
+                return await makeRequest(false);
+            } finally {
+                liveVoiceAbortController = null;
+            }
+        }
+
+        window.handleLiveVoicePrompt = async function handleLiveVoicePrompt(spokenText) {
+            if (!spokenText || liveVoiceBusy) return;
+            liveVoiceBusy = true;
+            if (recognition && isRecognizing) {
+                try { recognition.stop(); } catch (e) {}
+            }
+            const statusEl = document.getElementById('liveVoiceStatus');
+            const transcriptEl = document.getElementById('liveVoiceTranscript');
+            if (transcriptEl) transcriptEl.textContent = `You: "${spokenText}"`;
+            if (statusEl) statusEl.textContent = 'Sparker AI is thinking...';
+            setLiveWaveActive(true);
+
+            try {
+                const reply = isCreatorQuestion(spokenText)
+                    ? CREATOR_REPLY
+                    : await fetchSparkerVoiceAnswer(spokenText);
+                if (!isLiveVoiceOpen) return;
+                if (transcriptEl) transcriptEl.textContent = reply;
+                window.appendMessageToChat('user', spokenText);
+                window.appendMessageToChat('model', reply);
+
+                speakLiveVoiceReply(reply, () => {
+                    liveVoiceBusy = false;
+                    if (isLiveVoiceOpen && !isLiveMuted && recognition && !isRecognizing) {
+                        if (statusEl) statusEl.textContent = 'Listening...';
+                        try { recognition.start(); } catch (e) {}
+                    }
+                });
+            } catch (err) {
+                liveVoiceBusy = false;
+                setLiveWaveActive(false);
+                if (err?.name === 'AbortError') return;
+                const fallbackMsg = 'Sorry, I could not reach Sparker AI right now. Please try again.';
+                if (statusEl) statusEl.textContent = fallbackMsg;
+                speakLiveVoiceReply(fallbackMsg, () => {
+                    if (isLiveVoiceOpen && !isLiveMuted && recognition && !isRecognizing) {
+                        try { recognition.start(); } catch (e) {}
+                    }
+                });
+            }
+        };
+
+        function initSpeechRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) return;
+            recognition = new SpeechRecognition();
+            recognition.lang = voiceLang || 'en-US';
+            recognition.continuous = false;
+            recognition.interimResults = true;
+
+            recognition.onstart = () => {
+                isRecognizing = true;
+                setLiveWaveActive(true);
+                const statusEl = document.getElementById('liveVoiceStatus');
+                if (statusEl && !isSpeakingVoice && !liveVoiceBusy) statusEl.textContent = 'Listening...';
+            };
+            recognition.onresult = (event) => {
+                if (isSpeakingVoice || liveVoiceBusy) return;
+                let transcript = '';
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    transcript += event.results[i][0].transcript;
+                }
+                const transcriptEl = document.getElementById('liveVoiceTranscript');
+                if (transcriptEl) transcriptEl.textContent = transcript;
+                if (event.results[event.results.length - 1]?.isFinal && transcript.trim()) {
+                    window.handleLiveVoicePrompt(transcript.trim());
+                }
+            };
+            recognition.onerror = (event) => {
+                isRecognizing = false;
+                setLiveWaveActive(false);
+                const statusEl = document.getElementById('liveVoiceStatus');
+                if (event?.error === 'not-allowed' || event?.error === 'service-not-allowed') {
+                    isLiveMuted = true;
+                    const muteLabel = document.getElementById('liveMuteLabel');
+                    if (muteLabel) muteLabel.textContent = 'Unmute';
+                    if (statusEl) statusEl.textContent = 'Microphone permission blocked. Allow mic access in browser.';
+                }
+            };
+            recognition.onend = () => {
+                isRecognizing = false;
+                if (!isSpeakingVoice && !liveVoiceBusy) setLiveWaveActive(false);
+                if (isLiveVoiceOpen && !isLiveMuted && !isSpeakingVoice && !liveVoiceBusy) {
+                    setTimeout(() => {
+                        if (isLiveVoiceOpen && !isLiveMuted && !isSpeakingVoice && !liveVoiceBusy && recognition && !isRecognizing) {
+                            try { recognition.start(); } catch (e) {}
+                        }
+                    }, 350);
+                }
+            };
+        }
+
+        function openLiveVoiceModal() {
+            isLiveVoiceOpen = true;
+            isLiveMuted = false;
+            liveVoiceBusy = false;
+            document.getElementById('liveVoiceModal')?.classList.remove('hidden');
+            const muteLabel = document.getElementById('liveMuteLabel');
+            const transcriptEl = document.getElementById('liveVoiceTranscript');
+            const statusEl = document.getElementById('liveVoiceStatus');
+            if (muteLabel) muteLabel.textContent = 'Mute';
+            if (transcriptEl) transcriptEl.textContent = '';
+
+            if (!recognition) initSpeechRecognition();
+            if (recognition) {
+                recognition.lang = voiceLang || 'en-US';
+                if (statusEl) statusEl.textContent = 'Listening...';
+                if (!isRecognizing) {
+                    try { recognition.start(); } catch (e) {}
+                }
+            } else {
+                setLiveWaveActive(false);
+                if (statusEl) statusEl.textContent = 'Voice input is not supported in this browser.';
+                showToast('Speech recognition unavailable in this browser');
+            }
+        }
+
+        function closeLiveVoiceModal() {
+            isLiveVoiceOpen = false;
+            isRecognizing = false;
+            liveVoiceBusy = false;
+            if (liveVoiceAbortController) {
+                try { liveVoiceAbortController.abort(); } catch (e) {}
+                liveVoiceAbortController = null;
+            }
+            if (recognition) {
+                try { recognition.stop(); } catch (e) {}
+            }
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            isSpeakingVoice = false;
+            setLiveWaveActive(false);
+            document.getElementById('liveVoiceModal')?.classList.add('hidden');
+        }
+
+        function toggleLiveMute() {
+            isLiveMuted = !isLiveMuted;
+            const muteLabel = document.getElementById('liveMuteLabel');
+            const statusEl = document.getElementById('liveVoiceStatus');
+            if (muteLabel) muteLabel.textContent = isLiveMuted ? 'Unmute' : 'Mute';
+
+            if (isLiveMuted) {
+                if (recognition && isRecognizing) {
+                    try { recognition.stop(); } catch (e) {}
+                }
+                if ('speechSynthesis' in window) {
+                    try { window.speechSynthesis.cancel(); } catch (e) {}
+                }
+                isSpeakingVoice = false;
+                setLiveWaveActive(false);
+                if (statusEl) statusEl.textContent = 'Microphone muted';
+            } else if (isLiveVoiceOpen && !liveVoiceBusy && recognition && !isRecognizing) {
+                if (statusEl) statusEl.textContent = 'Listening...';
+                try { recognition.start(); } catch (e) {}
+            }
+        }
+
+        window.onload = function () {
+            refreshVoices();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = refreshVoices;
+            }
+            getCurrentChat();
+            renderHistory();
+            renderMessages();
+            startSplashSequence();
+        };
+
+        let splashDismissTimer = null;
+
+        function startSplashSequence() {
+            const splash = document.getElementById('splashScreen');
+            const bar = document.getElementById('splashProgress');
+            if (!splash) return;
+            splash.classList.remove('hidden', 'opacity-0', 'scale-105', 'pointer-events-none');
+            if (bar) {
+                bar.style.width = '15%';
+                requestAnimationFrame(() => {
+                    setTimeout(() => { bar.style.width = '100%'; }, 80);
+                });
+            }
+            clearTimeout(splashDismissTimer);
+            splashDismissTimer = setTimeout(() => dismissSplashScreen(false), 1850);
+        }
+
+        function dismissSplashScreen(immediate) {
+            clearTimeout(splashDismissTimer);
+            const splash = document.getElementById('splashScreen');
+            if (!splash) return;
+            splash.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+            setTimeout(() => {
+                splash.classList.add('hidden');
+            }, immediate ? 180 : 650);
+        }
+
+        function replaySplashScreen() {
+            startSplashSequence();
+        }
+
+        function copyShareLink() {
+            const url = window.location.href || '';
+            try {
+                if (navigator.clipboard?.writeText) {
+                    navigator.clipboard.writeText(url);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = url;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                showToast('Page link copied');
+            } catch (e) {
+                showToast('Save as index.html to publish');
+            }
+        }
+
+        function copyAllSourceCode() {
+            const fullSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const fallbackCopy = () => {
+                const ta = document.createElement('textarea');
+                ta.value = fullSource;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (!ok) throw new Error('execCommand failed');
+            };
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(fullSource)
+                    .then(() => showToast('All code copied to clipboard!'))
+                    .catch(() => {
+                        try {
+                            fallbackCopy();
+                            showToast('All code copied to clipboard!');
+                        } catch (e) {
+                            showToast('Could not copy code in this browser');
+                        }
+                    });
+            } else {
+                try {
+                    fallbackCopy();
+                    showToast('All code copied to clipboard!');
+                } catch (e) {
+                    showToast('Could not copy code in this browser');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
